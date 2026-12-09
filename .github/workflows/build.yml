@@ -1,0 +1,36 @@
+name: Build IPA
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Build Xcode Project
+        run: |
+          xcodebuild -project "Bloody_checkers_beta 0.96.xcodeproj" \
+          -scheme "Bloody_checkers_beta 0.96" \
+          -sdk iphoneos \
+          -configuration Release \
+          CODE_SIGNING_ALLOWED=NO \
+          CODE_SIGNING_IDENTITY="" \
+          CODE_SIGNING_REQUIRED=NO \
+          build
+
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -r build/Release-iphoneos/*.app Payload/
+          zip -r game.ipa Payload
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: game-ipa
+          path: game.ipa
