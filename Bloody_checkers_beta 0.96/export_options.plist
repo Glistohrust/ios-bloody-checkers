@@ -3,14 +3,14 @@
 <plist version="1.0">
 <dict>
     <key>method</key>
-    <string>development</string>
+    <string>app-store</string>
 
     <key>teamID</key>
     <string>1234567890</string>
 
     <key>provisioningProfiles</key>
     <dict>
-        <key>com.uzbek.ultracheckers</key>
+        <key>com.uzbek.bloodcheckers</key>
         <string></string>
     </dict>
 
